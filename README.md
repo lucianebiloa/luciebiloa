@@ -1,4 +1,4 @@
-# SuiviStages — Application Django
+# SuiviStages — Application Django GSA4
 
 Application web de gestion et de suivi des stages académiques. Le projet est organisé pour être installé, exécuté et étudié progressivement.
 
