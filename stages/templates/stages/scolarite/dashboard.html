@@ -1,0 +1,17 @@
+{% extends 'stages/base.html' %}
+{% block content %}
+<h2>Tableau de bord — Scolarité</h2>
+<div class="row mb-4 g-2">
+<div class="col"><div class="card text-center"><div class="card-body"><h4>{{ stats.total }}</h4><small>Total</small></div></div></div>
+<div class="col"><div class="card text-center bg-warning"><div class="card-body"><h4>{{ stats.en_attente_scolarite }}</h4><small>À affecter</small></div></div></div>
+<div class="col"><div class="card text-center bg-info text-white"><div class="card-body"><h4>{{ stats.en_attente_enseignant }}</h4><small>Attente enseignant</small></div></div></div>
+<div class="col"><div class="card text-center bg-success text-white"><div class="card-body"><h4>{{ stats.validees }}</h4><small>Validées</small></div></div></div>
+<div class="col"><div class="card text-center bg-danger text-white"><div class="card-body"><h4>{{ stats.refusees }}</h4><small>Refusées</small></div></div></div>
+</div>
+<table class="table table-hover bg-white shadow-sm">
+<thead class="table-dark"><tr><th>Étudiant</th><th>Entreprise</th><th>Période</th><th>Enseignant</th><th>Statut</th><th></th></tr></thead>
+<tbody>{% for s in stages %}<tr><td>{{ s.etudiant.get_full_name|default:s.etudiant.username }}</td><td>{{ s.entreprise.nom }}</td>
+<td>{{ s.date_debut|date:"d/m/Y" }} → {{ s.date_fin|date:"d/m/Y" }}</td><td>{{ s.enseignant_referent.get_full_name|default:"—" }}</td>
+<td>{{ s.get_statut_display }}</td><td>{% if s.statut == 'EN_ATTENTE_SCOLARITE' %}<a href="{% url 'affecter_enseignant' s.pk %}" class="btn btn-sm btn-outline-primary">Affecter</a>{% else %}—{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="6">Aucun stage enregistré.</td></tr>{% endfor %}</tbody></table>
+{% endblock %}

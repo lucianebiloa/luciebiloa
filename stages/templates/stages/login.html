@@ -1,0 +1,19 @@
+{% extends 'stages/base.html' %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-5">
+  <div class="card shadow"><div class="card-body">
+    <h3 class="text-center mb-4">Connexion à SuiviStages</h3>
+    {% if form.errors %}<div class="alert alert-danger">Identifiants incorrects.</div>{% endif %}
+    <form method="post">
+      {% csrf_token %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <div class="mb-3"><label class="form-label">Nom d'utilisateur</label>
+        <input name="username" class="form-control" required autofocus></div>
+      <div class="mb-3"><label class="form-label">Mot de passe</label>
+        <input type="password" name="password" class="form-control" required></div>
+      <button class="btn btn-primary w-100">Se connecter</button>
+    </form>
+    <hr><small class="text-muted">Démo : etudiant1, enseignant1, scolarite1, direction1 — mot de passe : demo1234</small>
+  </div></div>
+</div></div>
+{% endblock %}

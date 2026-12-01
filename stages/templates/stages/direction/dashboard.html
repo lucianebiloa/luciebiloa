@@ -1,0 +1,23 @@
+{% extends 'stages/base.html' %}
+{% block content %}
+<h2>Tableau de bord — Direction</h2>
+<div class="row mb-4 g-2">
+<div class="col"><div class="card text-center"><div class="card-body"><h4>{{ stats.total_stages }}</h4><small>Stages</small></div></div></div>
+<div class="col"><div class="card text-center bg-success text-white"><div class="card-body"><h4>{{ stats.stages_en_cours }}</h4><small>Validés</small></div></div></div>
+<div class="col"><div class="card text-center bg-warning"><div class="card-body"><h4>{{ stats.stages_en_attente }}</h4><small>En attente</small></div></div></div>
+<div class="col"><div class="card text-center bg-info text-white"><div class="card-body"><h4>{{ stats.rapports_soumis }}</h4><small>Rapports</small></div></div></div>
+<div class="col"><div class="card text-center bg-primary text-white"><div class="card-body"><h4>{{ stats.rapports_valides }}</h4><small>Rapports validés</small></div></div></div>
+</div>
+<div class="row">
+<div class="col-md-6"><h4>Stages validés sans rapport</h4>
+{% if stages_sans_rapport %}<ul class="list-group mb-4">{% for s in stages_sans_rapport %}
+<li class="list-group-item">{{ s.etudiant.get_full_name }} — {{ s.entreprise.nom }}</li>
+{% endfor %}</ul>{% else %}<p class="text-muted">Aucun.</p>{% endif %}</div>
+<div class="col-md-6"><h4>Charge par enseignant</h4><ul class="list-group mb-4">
+{% for e in par_enseignant %}<li class="list-group-item d-flex justify-content-between">{{ e.get_full_name|default:e.username }}<span class="badge bg-info">{{ e.nb_stages }}</span></li>{% empty %}<li class="list-group-item">Aucun enseignant.</li>{% endfor %}
+</ul></div></div>
+<h4>Consignes envoyées <a href="{% url 'consigne_create' %}" class="btn btn-sm btn-primary">+ Nouvelle consigne</a></h4>
+{% for c in consignes %}<div class="alert alert-info"><strong>{{ c.date_creation|date:"d/m/Y H:i" }}</strong> — {{ c.message }}
+{% if c.date_limite %}<br><small>Date limite : {{ c.date_limite|date:"d/m/Y" }}</small>{% endif %}</div>
+{% empty %}<p class="text-muted">Aucune consigne.</p>{% endfor %}
+{% endblock %}

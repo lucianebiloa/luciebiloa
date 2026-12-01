@@ -1,0 +1,9 @@
+{% extends 'stages/base.html' %}
+{% block content %}
+<h2>Déposer une convention de stage</h2>
+<form method="post" enctype="multipart/form-data" class="bg-white p-4 rounded shadow">
+  {% csrf_token %}{{ form.as_p }}
+  <button class="btn btn-primary">Déposer</button>
+  <a href="{% url 'etudiant_dashboard' %}" class="btn btn-secondary">Annuler</a>
+</form>
+{% endblock %}
