@@ -8,7 +8,7 @@ SuiviStages couvre le cycle d'un stage depuis le dépôt de la convention par l'
 
 ### Acteurs et responsabilités
 
-| Acteur | Responsabilités principales |
+| Acteur | Responsabilités principales |de BILOA
 |---|---|
 | Étudiant | Déposer une convention, consulter son statut, soumettre des rapports |
 | Scolarité | Consulter les demandes et affecter un enseignant référent |
